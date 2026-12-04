@@ -23,19 +23,17 @@
 
 Summary:        Digital VCR and streaming server
 Name:           compat-ffmpeg4
-Version:        4.4.8
-Release:        2%{?dist}
+Version:        4.4.9
+Release:        1%{?dist}
 License:        %{ffmpeg_license}
 URL:            https://ffmpeg.org/
 Source0:        %{url}/releases/ffmpeg-%{version}.tar.xz
 Source1:        %{url}/releases/ffmpeg-%{version}.tar.xz.asc
 Source2:        %{url}/ffmpeg-devel.asc
-Patch0:         configure-fix-nvenc-detection.patch
-Patch1:         nvenc-stop-using-deprecated-rc-modes.patch
-Patch2:         nvenc-support-SDK-12.2-bit-depth-API.patch
-Patch3:         qsv-remove-mfx-prefix-from-mfx-headers.patch
-Patch4:         avfilter-compress-CUDA-PTX-code-if-possible.patch
-Patch5:         configure-rename-POSIX-ioctl-check.patch
+Patch0:         nvenc-support-SDK-12.2-bit-depth-API.patch
+Patch1:         qsv-remove-mfx-prefix-from-mfx-headers.patch
+Patch2:         avfilter-compress-CUDA-PTX-code-if-possible.patch
+Patch3:         configure-rename-POSIX-ioctl-check.patch
 
 BuildRequires:  gcc
 BuildRequires:  alsa-lib-devel
@@ -92,7 +90,11 @@ BuildRequires:  nasm
 %{?_with_webp:BuildRequires: libwebp-devel}
 %{?_with_netcdf:BuildRequires: netcdf-devel}
 %{?_with_rpi:BuildRequires: raspberrypi-vc-devel}
+%if 0%{?fedora} && 0%{?fedora} >= 45
+%{!?_without_nvenc:BuildRequires: nv-codec-headers13.0}
+%else
 %{!?_without_nvenc:BuildRequires: nv-codec-headers}
+%endif
 %{!?_without_amr:BuildRequires: opencore-amr-devel vo-amrwbenc-devel}
 %{?_with_omx:BuildRequires: libomxil-bellagio-devel}
 BuildRequires:  libxcb-devel
@@ -321,6 +323,12 @@ rm -rf %{buildroot}/%{_datadir}/compat-ffmpeg4/
 
 
 %changelog
+* Wed Dec 02 2026 Leigh Scott <leigh123linux@gmail.com> - 4.4.9-1
+- Update to 4.4.9
+
+* Fri Jul 31 2026 Leigh Scott <leigh123linux@gmail.com> - 4.4.8-3
+- Rebuild for new x265
+
 * Mon Jun 29 2026 Nicolas Chauvet <kwizart@gmail.com> - 4.4.8-2
 - Clean-up macros for EL
 
