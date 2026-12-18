@@ -24,7 +24,7 @@
 Summary:        Digital VCR and streaming server
 Name:           compat-ffmpeg4
 Version:        4.4.9
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        %{ffmpeg_license}
 URL:            https://ffmpeg.org/
 Source0:        %{url}/releases/ffmpeg-%{version}.tar.xz
@@ -323,6 +323,9 @@ rm -rf %{buildroot}/%{_datadir}/compat-ffmpeg4/
 
 
 %changelog
+* Fri Dec 18 2026 Leigh Scott <leigh123linux@gmail.com> - 4.4.9-2
+- Rebuild for x265
+
 * Wed Dec 02 2026 Leigh Scott <leigh123linux@gmail.com> - 4.4.9-1
 - Update to 4.4.9
 
